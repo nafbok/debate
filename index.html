@@ -22,11 +22,12 @@
 <div class="switch" role="group" aria-label="Пример">
 <span>Пример:</span>
 <button type="button" data-ex="pen" aria-pressed="true">Ручка</button>
-<button type="button" data-ex="ben" aria-pressed="false">Бэн</button>
+<button type="button" data-ex="snd" aria-pressed="false">Звук</button>
 </div>
 <div class="sentence" aria-live="polite">
+<p class="kind" data-k="kind"></p>
 <div class="part k1"><span class="w" data-k="s"></span><span class="l"><i>1</i>Предмет</span></div>
-<div class="part k2"><span class="w" data-k="c"></span><span class="l"><i>2</i>Утверждение</span></div>
+<div class="part k2"><span class="w" data-k="c"></span><span class="l"><i>2</i>Утверждение (качество, которое необходимо доказать)</span></div>
 <div class="part glue"><span class="w">потому что</span></div>
 <div class="part k3"><span class="w" data-k="r"></span><span class="l"><i>3</i>Аргумент (причина)</span></div>
 </div>
@@ -36,22 +37,29 @@
 <section class="band" id="sostav">
 <div class="wrap">
 <h2>Из чего состоит дебат</h2>
-<p class="lead">Дебат состоит из двух частей: позиции, которую выдвигают, и ходов, которыми на неё отвечают.</p>
+<p class="lead">Сначала выдвигают позицию, потом проверяют её тремя взаимосвязями, и только потом идут дальше по ходу дебата.</p>
 <div class="comp">
 <div class="panel">
-<h3>Позиция: логическое утверждение</h3>
-<div class="blk"><span class="num" style="background:var(--c1)">1</span><div><h4 class="p">Предмет</h4><p>О чём идёт речь. Пример: <b data-k="s"></b></p></div></div>
-<div class="blk"><span class="num" style="background:var(--c2)">2</span><div><h4 class="u">Утверждение</h4><p>Что говорится о предмете. Пример: <b data-k="c"></b></p></div></div>
-<div class="blk"><span class="num" style="background:var(--c3)">3</span><div><h4 class="a">Аргумент (причина)</h4><p>«Потому что…». Пример: <b data-k="r"></b></p></div></div>
-<p class="note">Аргумент правильный, когда сохранены все три взаимосвязи: <a href="#svyazi">A, B и C</a>.</p>
+<h3>Позиция</h3>
+<div class="blk"><span class="num" style="background:var(--c1)">1</span><div><h4 class="p">Предмет</h4><p>О чём идёт речь. Пример: <b data-k="sn"></b></p></div></div>
+<div class="blk"><span class="num" style="background:var(--c2)">2</span><div><h4 class="u">Утверждение</h4><p>Качество, которое необходимо доказать. Пример: <b data-k="cn"></b></p></div></div>
+<div class="blk"><span class="num" style="background:var(--c3)">3</span><div><h4 class="a">Аргумент (причина)</h4><p>«Потому что…». Пример: <b data-k="rn"></b></p></div></div>
+</div>
+<div class="panel">
+<h3>Три взаимосвязи</h3>
+<div class="blk"><span class="num mv">1</span><div><h4><span class="a">3</span> относительно <span class="p">1</span></h4><p>Аргумент верен относительно предмета.</p></div></div>
+<div class="blk"><span class="num mv">2</span><div><h4><span class="a">3</span> ⇒ <span class="u">2</span></h4><p>Если аргумент верен, утверждение обязано быть верным.</p></div></div>
+<div class="blk"><span class="num mv">3</span><div><h4>не <span class="u">2</span> ⇒ не <span class="a">3</span></h4><p>Если утверждение НЕ верно, аргумент обязан быть НЕ верным.</p></div></div>
+<p class="note">Как проверять, на двух примерах: <a href="#svyazi">проверка</a>.</p>
 </div>
 <div class="panel">
 <h3>Ход дебата</h3>
-<div class="blk"><span class="num mv">1</span><div><h4>Ответы на утверждение</h4><div class="chips"><span class="chip"><b class="a">Дё!</b> согласен → дебаты завершены</span><span class="chip"><b class="p">Чичир!</b> почему? не согласен</span></div></div></div>
-<div class="blk"><span class="num mv">2</span><div><h4>Аргумент</h4><p>На «Чичир!» приводится причина: <span class="a">«потому что…»</span></p></div></div>
-<div class="blk"><span class="num mv">3</span><div><h4>Ответы на аргумент</h4><div class="chips"><span class="chip"><b class="p">Так ма друп!</b> аргумент не верен</span><span class="chip"><b class="p">Кьяппа ма джунг!</b> нет необходимости</span></div></div></div>
-<div class="blk"><span class="num mv">4</span><div><h4>Прасанга (тхел гюр)</h4><p>«О, значит…», «О, то есть…»</p></div></div>
-<div class="blk"><span class="num mv">5</span><div><h4>Поток</h4><p>Новое утверждение из старых частей и новый аргумент: начинается новый круг.</p></div></div>
+<div class="blk"><span class="num mv">1</span><div><h4>Ответы на утверждение</h4><div class="chips"><span class="chip"><b class="okc">Дё!</b> согласен</span><span class="chip"><b class="p">Чичир!</b> почему? на каком основании?</span></div></div></div>
+<div class="blk"><span class="num mv">2</span><div><h4>Аргумент</h4><p>Ответ на «Чичир!»: <span class="a">«потому что…»</span></p></div></div>
+<div class="blk"><span class="num mv">3</span><div><h4>Проверка</h4><p>Три взаимосвязи.</p></div></div>
+<div class="blk"><span class="num mv">4</span><div><h4>Ответы на аргумент</h4><div class="chips"><span class="chip"><b class="okc">Дё!</b> согласен</span><span class="chip"><b class="p">Так ма друп!</b> аргумент не верен</span><span class="chip"><b class="p">Кьяппа ма джунг!</b> это не обязательно следует</span></div></div></div>
+<div class="blk"><span class="num mv">5</span><div><h4>Прасанга (тхел гюр)</h4><p>«О, значит…», «О, то есть…»</p></div></div>
+<div class="blk"><span class="num mv">6</span><div><h4>Поток</h4><p>Новое утверждение из старых частей и новый аргумент.</p></div></div>
 <p class="note">Все ветки по шагам: <a href="#karta">карта дебата</a>.</p>
 </div>
 </div>
@@ -60,13 +68,13 @@
 
 <section class="band" id="svyazi">
 <div class="wrap">
-<h2>Три взаимосвязи</h2>
-<p class="lead">Аргумент правильный, только если сохранены все три. Именно их проверяет оппонент своими ответами.</p>
-<div class="links">
-<div class="link"><span class="tag">A</span><span class="f"><span class="a">3</span> относительно <span class="p">1</span></span><p><span class="a">Аргумент</span> правильный относительно <span class="p">предмета</span>.</p><p class="ex" data-k="ra"></p></div>
-<div class="link"><span class="tag">B</span><span class="f"><span class="a">3</span> ⇒ <span class="u">2</span></span><p>Если <span class="a">аргумент</span> правильный, тогда <span class="u">утверждение</span> обязано быть правильным.</p><p class="ex" data-k="rb"></p></div>
-<div class="link"><span class="tag">C</span><span class="f">не <span class="u">2</span> ⇒ не <span class="a">3</span></span><p>Если <span class="u">утверждение</span> НЕ правильно, тогда <span class="a">аргумент</span> обязан быть НЕ правильным.</p><p class="ex" data-k="rc"></p></div>
-</div>
+<h2>Проверка тремя взаимосвязями</h2>
+<p class="lead">Прежде чем начать дебат, его проверяют тремя взаимосвязями.</p>
+<table class="stack check">
+<thead><tr><th>Проверка</th><th>Ручка: дебат, который не проходит проверку</th><th>Звук: дебат, который проходит проверку (АСИ-13)</th></tr></thead>
+<tbody id="chk"></tbody>
+</table>
+<div class="rule"><b>Главное:</b> чтобы дебат состоялся, все три взаимосвязи должны быть верными. Если они не верны, дебат не начинается. Нападающий должен составить правильный дебат, который проходит все три проверки.</div>
 </div>
 </section>
 
@@ -86,35 +94,49 @@
 <div class="node yes"><div class="t">Дё!</div><div class="wy">'DOD</div><div class="q">Это верно (я согласен)</div><span class="end">Дебаты завершены</span></div>
 </div>
 <div class="col"><div class="split-gap" style="height:12px"></div>
-<div class="node no"><div class="t">Чичир!</div><div class="wy">CI SPHYIR</div><div class="q">Почему? (я не согласен)</div></div>
+<div class="node no"><div class="t">Чичир!</div><div class="wy">CI SPHYIR</div><div class="q">Почему? На каком основании?</div><div class="m">Не столько «я не согласен», сколько «почему ты так говоришь?»</div></div>
 <div class="down"></div>
 </div>
 
 <div class="full"><div class="step">Шаг 3 · Аргумент</div>
-<div class="node start" style="background:var(--bg)"><div class="q" data-k="full" style="font-size:20px;margin:0"></div></div></div>
+<div class="node start" style="background:var(--bg)"><div class="q" data-k="full" style="font-size:20px;margin:0"></div></div>
+<div class="down"></div>
+<div class="step">Шаг 4 · Проверка тремя взаимосвязями</div>
+<div class="node chknode"><ol class="checks" data-k="chkmap"></ol><div class="verdict" data-k="verdict"></div></div>
+</div>
+</div>
 
-<div class="full step" style="margin-top:14px">Шаг 4 · Ответы на аргумент</div>
-<svg class="fork" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V14H25V34M50 14H75V34" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+<div class="step" style="margin-top:14px">Шаг 5 · Ответы на аргумент</div>
+<svg class="fork f3" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V34M50 14H16.7V34M50 14H83.3V34" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+<div class="map3">
+<div class="col">
+<div class="bl">Ветка «Дё»</div>
+<p class="cond">согласны: все три проверки пройдены</p>
+<div class="node yes"><div class="t">Дё!</div><div class="wy">'DOD</div><div class="q">Это верно (я согласен)</div></div>
+<p class="wrong" data-k="deWrong"></p>
+</div>
 
 <div class="col">
 <div class="bl">Ветка «Так ма друп»</div>
 <p class="cond">не согласны, что <span class="a">3 (аргумент)</span> относительно <span class="p">1 (предмета)</span></p>
 <div class="node no"><div class="t">Так ма друп!</div><div class="wy">RTAGS MA GRUB</div><div class="m">аргумент не верен</div><div class="q" data-k="t1"></div></div>
-<div class="down lab"><span>Шаг 5 · THAL 'GYUR · тхел гюр</span></div>
-<div class="node pr"><div class="t" style="font-size:18px">Прасанга</div><div class="m">О, то есть не <span class="a">3 (аргумент)</span> относительно <span class="p">1 (предмета)</span></div><div class="q" data-k="t2"></div></div>
-<div class="down lab"><span>Шаг 6 · Поток</span></div>
-<div class="node"><div class="t" style="font-size:18px">Поток</div><p class="m">Номер в скобках — чем эта часть была в прошлом круге. Место в списке — чем она становится теперь.</p><ol><li class="p">Старый предмет (1) → остаётся предметом</li><li class="u">Старый аргумент (3) → становится утверждением</li><li class="a">Новый аргумент</li></ol><div class="q" data-k="t3"></div></div>
+<p class="wrong" data-k="wrong"></p>
+<div class="down lab"><span>Шаг 6 · THAL 'GYUR · тхел гюр</span></div>
+<div class="node pr"><div class="t sm">Прасанга</div><div class="m">О, то есть не <span class="a">3 (аргумент)</span> относительно <span class="p">1 (предмета)</span></div><div class="q" data-k="t2"></div></div>
+<div class="down lab"><span>Шаг 7 · Поток</span></div>
+<div class="node"><div class="t sm">Поток</div><p class="m">Номер в скобках — чем эта часть была в прошлом круге. Место в списке — чем она становится теперь.</p><ol><li class="p">Старый предмет (1) → остаётся предметом</li><li class="u">Старый аргумент (3) → становится утверждением</li><li class="a">Новый аргумент</li></ol><div class="q" data-k="t3"></div></div>
 <p class="loop">↻ Новый круг: снова ответы на утверждение</p>
 </div>
 
 <div class="col">
 <div class="bl">Ветка «Кьяппа ма джунг»</div>
 <p class="cond">не согласны, что <span class="a">3 (аргумент)</span> ⇒ <span class="u">2 (утверждение)</span> или не <span class="u">2</span> ⇒ не <span class="a">3</span></p>
-<div class="node no"><div class="t">Кьяппа ма джунг!</div><div class="wy">KYAB PA MA BYUNG</div><div class="m">нет необходимости</div><div class="q" data-k="k1"></div></div>
-<div class="down lab"><span>Шаг 5 · THAL 'GYUR · тхел гюр</span></div>
-<div class="node pr"><div class="t" style="font-size:18px">Прасанга</div><div class="m">О, то есть <span class="a">3 (аргумент)</span> относительно <span class="p">1 (предмета)</span>. О, то есть бывает <span class="a">3 (аргумент)</span>, которое не <span class="u">2 (утверждение)</span></div><div class="q" data-k="k2"></div></div>
-<div class="down lab"><span>Шаг 6 · Поток</span></div>
-<div class="node"><div class="t" style="font-size:18px">Поток</div><p class="m">Номер в скобках — чем эта часть была в прошлом круге. Место в списке — чем она становится теперь.</p><ol><li class="p">Старый аргумент (3) → становится предметом</li><li class="u">Старое утверждение (2) → остаётся утверждением</li><li class="a">Новый аргумент</li></ol><div class="q" data-k="k3"></div></div>
+<div class="node no"><div class="t">Кьяппа ма джунг!</div><div class="wy">KYAB PA MA BYUNG</div><div class="m">нет необходимости (или это не обязательно следует)</div><div class="q" data-k="k1"></div></div>
+<p class="wrong" data-k="wrong"></p>
+<div class="down lab"><span>Шаг 6 · THAL 'GYUR · тхел гюр</span></div>
+<div class="node pr"><div class="t sm">Прасанга</div><div class="m">О, то есть <span class="a">3 (аргумент)</span> относительно <span class="p">1 (предмета)</span>. О, то есть бывает <span class="a">3 (аргумент)</span>, которое не <span class="u">2 (утверждение)</span></div><div class="q" data-k="k2"></div></div>
+<div class="down lab"><span>Шаг 7 · Поток</span></div>
+<div class="node"><div class="t sm">Поток</div><p class="m">Номер в скобках — чем эта часть была в прошлом круге. Место в списке — чем она становится теперь.</p><ol><li class="p">Старый аргумент (3) → становится предметом</li><li class="u">Старое утверждение (2) → остаётся утверждением</li><li class="a">Новый аргумент</li></ol><div class="q" data-k="k3"></div></div>
 <p class="loop">↻ Новый круг: снова ответы на утверждение</p>
 </div>
 </div>
@@ -135,43 +157,59 @@
 <table class="stack"><thead><tr><th>№</th><th>Тип ошибочного аргумента</th><th>Пример</th></tr></thead>
 <tbody id="t7"></tbody></table>
 </div>
-<footer></footer>
+<footer>Материал: «Основы дебатов», схема дебатов нашей группы и АСИ-13.</footer>
 </div>
 </section>
 
 <script>
 {
 const P=t=>`<span class="p">${t}</span>`,U=t=>`<span class="u">${t}</span>`,A=t=>`<span class="a">${t}</span>`;
+const OK='<span class="cb on" aria-hidden="true">✓</span><b class="ok">верно</b>',NO='<span class="cb off" aria-hidden="true"></span><b class="bad">не обязательно</b>';
+const CH={
+pen:[
+[`В ${P('ручке')} ${A('есть чернила')}.`,OK],
+[`Если в ${P('ручке')} ${A('есть чернила')}, то она обязательно ${U('пишет')}.`,NO],
+[`Если ${P('ручка')} ${U('НЕ пишет')}, то в ней обязательно ${A('НЕТ чернил')}.`,NO]],
+snd:[
+[`${P('Звук')} ${A('является сделанной вещью')}.`,OK],
+[`Если ${P('звук')} ${A('является сделанной вещью')}, то он обязательно ${U('является изменяющейся вещью')}.`,OK],
+[`Если ${P('звук')} ${U('НЕ является изменяющейся вещью')}, то он ${A('НЕ является сделанной вещью')}.`,OK]]};
+const VERD={pen:'Проверки 2 и 3 не пройдены → <b>Кьяппа ма джунг!</b><br><small>Может быть и <b>Так ма друп!</b>: это зависит от того, какую ветку выберет оппонент.</small>',
+snd:'Все три проверки пройдены: дебат может начаться.'};
+const SUM={pen:'<span class="cb off" aria-hidden="true"></span>Проверки 2 и 3 не пройдены: такой дебат не начинается.',snd:'<span class="cb on" aria-hidden="true">✓</span>Все три проверки пройдены: дебат может начаться.'};
+const REL=['<b>1.</b> <span class="a">3</span> относительно <span class="p">1</span><br><small>Аргумент верен относительно предмета</small>',
+'<b>2.</b> <span class="a">3</span> ⇒ <span class="u">2</span><br><small>Если аргумент верен, утверждение обязано быть верным</small>',
+'<b>3.</b> не <span class="u">2</span> ⇒ не <span class="a">3</span><br><small>Если утверждение НЕ верно, аргумент обязан быть НЕ верным</small>'];
+const chkList=id=>CH[id].map(([s,v])=>`<li>${s}<br>${v}</li>`).join('');
 const EX={
-pen:{s:'Ручка',c:'пишет',r:'в ней есть чернила',
+pen:{kind:'Дебат, который не проходит проверку',s:'Ручка',c:'пишет',r:'в ней есть чернила',sn:'ручка',cn:'пишет',rn:'в ней есть чернила',
 claim:`${P('Ручка')} ${U('пишет')}`,
 full:`${P('Ручка')} ${U('пишет')}, потому что ${A('в ней есть чернила')}`,
-ra:`В ${P('ручке')} ${A('есть чернила')}.`,
-rb:`Если в чём-угодно ${A('есть чернила')}, тогда оно обязательно ${U('пишет')}.`,
-rc:`Если что-угодно ${U('НЕ пишет')}, тогда в нём обязательно ${A('НЕТ чернил')}.`,
 t1:`В ${P('ручке')} ${A('нет чернил')}`,
 t2:`О, значит в ${P('ручке')} ${A('нет чернил')}`,
 t3:`В ${P('ручке')} ${U('есть чернила')}, потому что ${A('она новая')}`,
-k1:`Это правда, что в ${P('ручке')} ${A('есть чернила')}, но это не доказывает, что она ${U('пишет')}`,
+k1:`Это правда, что в ${P('ручке')} ${A('есть чернила')}, но только потому что в ${P('ручке')} ${A('есть чернила')}, это не доказывает (это не обязательно следует), что она ${U('пишет')}`,
 k2:`О, значит в ${P('ручке')} ${A('есть чернила')}. О, то есть бывает ${A('что-то с чернилами')}, что ${U('не пишет')}`,
-k3:`${P('Что-то с чернилами')} ${U('пишет')}, потому что ${A('оставляет след на бумаге')}`},
-ben:{s:'Бэн',c:'в США',r:'он в Нью-Йорке',
-claim:`${P('Бэн')} ${U('в США')}`,
-full:`${P('Бэн')} ${U('в США')}, потому что ${A('он в Нью-Йорке')}`,
-ra:`${P('Бэн')} ${A('в Нью-Йорке')}.`,
-rb:`Если кто-угодно ${A('в Нью-Йорке')}, то он обязательно ${U('в США')}.`,
-rc:`Если кто-угодно ${U('НЕ в США')}, то он обязательно ${A('НЕ в Нью-Йорке')}.`,
-t1:`${P('Бэн')} ${A('не в Нью-Йорке')}`,
-t2:`О, значит ${P('Бэн')} ${A('не в Нью-Йорке')}`,
-t3:`${P('Бэн')} ${U('в Нью-Йорке')}, потому что ${A('он на Манхэттене')}`,
-k1:`Это правда, что ${P('Бэн')} ${A('в Нью-Йорке')}, но это не доказывает, что он ${U('в США')}`,
-k2:`О, значит ${P('Бэн')} ${A('в Нью-Йорке')}. О, то есть бывает ${A('кто-то в Нью-Йорке')}, кто ${U('не в США')}`,
-k3:`${P('Кто-то в Нью-Йорке')} ${U('в США')}, потому что ${A('это город США')}`}};
-const show=id=>{const e=EX[id];
+k3:`${P('Что-то с чернилами')} ${U('пишет')}, потому что ${A('оставляет след на бумаге')}`,
+wrong:'',deWrong:'Для ручки «Дё» было бы ошибкой: проверки 2 и 3 не пройдены.'},
+snd:{kind:'Дебат, который проходит проверку (АСИ-13)',s:'Звук',c:'является изменяющейся вещью',r:'он сделан',sn:'звук',cn:'изменяющаяся вещь',rn:'сделанная вещь',
+claim:`${P('Звук')} ${U('является изменяющейся вещью')}`,
+full:`${P('Звук')} ${U('является изменяющейся вещью')}, потому что ${A('он сделан')}`,
+t1:`${P('Звук')} ${A('не является сделанной вещью')}`,
+t2:`О, значит ${P('звук')} ${A('не является сделанной вещью')}`,
+t3:`${P('Звук')} ${U('является сделанной вещью')}, потому что ${A('…')} (новый аргумент)`,
+k1:`Это правда, что ${P('звук')} ${A('является сделанной вещью')}, но только потому что ${P('звук')} ${A('является сделанной вещью')}, это не доказывает (это не обязательно следует), что он ${U('является изменяющейся вещью')}`,
+k2:`О, значит ${P('звук')} ${A('является сделанной вещью')}. О, то есть бывает ${A('что-то сделанное')}, что ${U('не является изменяющейся вещью')}`,
+k3:`${P('Сделанная вещь')} ${U('является изменяющейся вещью')}, потому что ${A('…')} (новый аргумент)`,
+wrong:'Для звука этот ответ был бы ошибкой: дебат проходит все три проверки. Ветка показана, чтобы было видно, как она строится.',deWrong:''}};
+const show=id=>{const e={...EX[id],chkmap:chkList(id),verdict:VERD[id]};
 for(const el of document.querySelectorAll('[data-k]'))el.innerHTML=e[el.dataset.k];
-for(const b of document.querySelectorAll('[data-ex]'))b.setAttribute('aria-pressed',b.dataset.ex===id)};
+for(const b of document.querySelectorAll('[data-ex]'))b.setAttribute('aria-pressed',b.dataset.ex===id);
+document.body.dataset.ex=id};
 for(const b of document.querySelectorAll('[data-ex]'))b.addEventListener('click',()=>show(b.dataset.ex));
 show('pen');
+document.getElementById('chk').innerHTML=REL.map((r,i)=>`<tr><td>${r}</td><td>${CH.pen[i][0]}<br>${CH.pen[i][1]}</td><td>${CH.snd[i][0]}<br>${CH.snd[i][1]}</td></tr>`).join('')
++`<tr class="sum"><td><b>Итог</b></td><td>${SUM.pen}</td><td>${SUM.snd}</td></tr>`;
 const row=(r,i)=>`<tr><td>${i+1}</td><td>${r[0]}</td><td>${r[1]}</td></tr>`;
 document.getElementById('t3').innerHTML=[
 ['Качество, которое вы пытаетесь доказать, полностью противоречит аргументу','Звук не является изменяющейся вещью, потому что он сделан.'],
