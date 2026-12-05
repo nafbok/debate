@@ -116,3 +116,19 @@ body[data-ex=snd] .map3 .col:nth-child(n+2) .node,body[data-ex=pen] .map3 .col:f
 .rule b{color:var(--maroon)}
 .sentence .kind{flex-basis:100%;margin:0 0 4px;font-weight:800;font-size:15px;color:var(--muted)}
 .verdict small{display:block;margin-top:6px;color:var(--muted);font-weight:400;font-size:14px}
+/* check grid */
+.chkhead,.crow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:24px;padding:16px 12px;border-bottom:1px solid var(--line)}
+.chkhead{font-size:14px;color:var(--muted);font-weight:600;padding-top:0}
+.crel small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.ctag{display:none}
+.cbody{display:flex;gap:10px;align-items:flex-start}
+.cbody>.cb{margin:2px 0 0;flex:none}
+.vw{font-size:14px;margin-top:2px}
+.crow.sum{background:var(--card);border-radius:12px;border-bottom:0;margin-top:8px}
+@media(max-width:700px){
+.chkhead{display:none}
+.crow{grid-template-columns:minmax(0,1fr);gap:10px;background:var(--card);border-radius:16px;border-bottom:0;margin-bottom:12px;padding:16px}
+.crow.sum{margin-top:0}
+.ctag{display:block;font-size:13px;font-weight:800;color:var(--muted);margin-bottom:6px}
+.ccell{background:var(--bg);border-radius:12px;padding:12px 14px}
+}
