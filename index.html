@@ -70,7 +70,7 @@
 <div class="wrap">
 <h2>Проверка тремя взаимосвязями</h2>
 <p class="lead">Прежде чем начать дебат, его проверяют тремя взаимосвязями.</p>
-<div class="chkhead" aria-hidden="true"><span>Проверка</span><span>Ручка: дебат, который не проходит проверку</span><span>Звук: дебат, который проходит проверку (АСИ-13)</span></div>
+<div class="chkhead" aria-hidden="true"><span>Проверка</span><span>Ручка</span><span>Звук (АСИ-13)</span></div>
 <div id="chk"></div>
 <div class="rule"><b>Главное:</b> чтобы дебат состоялся, все три взаимосвязи должны быть верными. Если они не верны, дебат не начинается. Нападающий должен составить правильный дебат, который проходит все три проверки.</div>
 </div>
@@ -207,7 +207,7 @@ document.body.dataset.ex=id};
 for(const b of document.querySelectorAll('[data-ex]'))b.addEventListener('click',()=>show(b.dataset.ex));
 show('pen');
 const cell=(tag,s,p,v)=>`<div class="ccell"><span class="ctag">${tag}</span><div class="cbody"><span class="cb ${p?'on':'off'}" aria-label="${p?'пройдена':'не пройдена'}">${p?'✓':''}</span><div>${s}${v?`<div class="vw ${p?'ok':'bad'}">${v}</div>`:''}</div></div></div>`;
-const T1='Ручка · не проходит проверку',T2='Звук · проходит проверку (АСИ-13)';
+const T1='Ручка',T2='Звук (АСИ-13)';
 document.getElementById('chk').innerHTML=REL.map((r,i)=>`<div class="crow"><div class="crel">${r}</div>${cell(T1,CH.pen[i][0],CH.pen[i][1]===OK,CH.pen[i][1]===OK?'верно':'не обязательно')}${cell(T2,CH.snd[i][0],CH.snd[i][1]===OK,CH.snd[i][1]===OK?'верно':'не обязательно')}</div>`).join('')
 +`<div class="crow sum"><div class="crel"><b>Итог</b></div>${cell(T1,'Проверки 2 и 3 не пройдены: такой дебат не начинается.',false,'')}${cell(T2,'Все три проверки пройдены: дебат может начаться.',true,'')}</div>`;
 const row=(r,i)=>`<tr><td>${i+1}</td><td>${r[0]}</td><td>${r[1]}</td></tr>`;
