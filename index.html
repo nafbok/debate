@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@600;800&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=6">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -16,20 +16,16 @@
 <div class="wrap">
 <h1>Основы дебатов</h1>
 <div class="defs">
-<p><b>Аргумент</b> — то, что вы выдвигаете в качестве аргумента.</p>
-<p><b>Правильный аргумент</b> — аргумент, в котором все три взаимосвязи сохранены.</p>
+<p><b>Аргумент</b> — всё, что вы выдвигаете в качестве аргумента.</p>
+<p><b>Правильный аргумент</b> — аргумент, в котором все три взаимосвязи соблюдены.</p>
 </div>
-<div class="switch" role="group" aria-label="Пример">
-<span>Пример:</span>
-<button type="button" data-ex="pen" aria-pressed="true">Ручка</button>
-<button type="button" data-ex="snd" aria-pressed="false">Звук</button>
-</div>
-<div class="sentence" aria-live="polite">
-<p class="kind" data-k="kind"></p>
-<div class="part k1"><span class="w" data-k="s"></span><span class="l"><i>1</i>Предмет</span></div>
-<div class="part k2"><span class="w" data-k="c"></span><span class="l"><i>2</i>Утверждение (качество, которое необходимо доказать)</span></div>
-<div class="part glue"><span class="w">потому что</span></div>
-<div class="part k3"><span class="w" data-k="r"></span><span class="l"><i>3</i>Аргумент (причина)</span></div>
+<div class="reqcard">
+<h3>Требования к предмету дебатов</h3>
+<p>Предмет дебатов должен удовлетворять двум условиям:</p>
+<ol>
+<li>Предмет должен быть воспринят достоверным восприятием оппонента.</li>
+<li>Оппонент не должен быть уверен, обладает ли предмет качеством, которое мы пытаемся доказать.</li>
+</ol>
 </div>
 </div>
 </header>
@@ -37,19 +33,20 @@
 <section class="band" id="sostav">
 <div class="wrap">
 <h2>Из чего состоит дебат</h2>
-<p class="lead">Сначала выдвигают позицию, потом проверяют её тремя взаимосвязями, и только потом идут дальше по ходу дебата.</p>
+<p class="lead">Атакующий выдвигает утверждение и по запросу защищающегося приводит аргумент. Защищающийся оценивает аргумент на основании трёх взаимосвязей. От его ответа зависит дальнейший ход дебатов.</p>
+<p class="lead">Дебаты могут начинаться и с неправильного аргумента. Три взаимосвязи — это критерии правильности аргумента, а не условия начала дебатов.</p>
 <div class="comp">
 <div class="panel">
 <h3>Позиция</h3>
-<div class="blk"><span class="num" style="background:var(--c1)">1</span><div><h4 class="p">Предмет</h4><p>О чём идёт речь. Пример: <b data-k="sn"></b></p></div></div>
-<div class="blk"><span class="num" style="background:var(--c2)">2</span><div><h4 class="u">Утверждение</h4><p>Качество, которое необходимо доказать. Пример: <b data-k="cn"></b></p></div></div>
-<div class="blk"><span class="num" style="background:var(--c3)">3</span><div><h4 class="a">Аргумент (причина)</h4><p>«Потому что…». Пример: <b data-k="rn"></b></p></div></div>
+<div class="blk"><span class="num" style="background:var(--c1)">1</span><div><h4 class="p">Предмет</h4><p>О чём идёт речь. Пример: <b>ручка</b></p></div></div>
+<div class="blk"><span class="num" style="background:var(--c2)">2</span><div><h4 class="u">Утверждение</h4><p>Предмет + качество, которое необходимо доказать. Пример: <b>ручка пишет</b></p></div></div>
+<div class="blk"><span class="num" style="background:var(--c3)">3</span><div><h4 class="a">Аргумент (причина)</h4><p>«Потому что…». Пример: <b>в ней есть чернила</b></p></div></div>
 </div>
 <div class="panel">
 <h3>Три взаимосвязи</h3>
-<div class="blk"><span class="num mv">1</span><div><h4><span class="a">3</span> относительно <span class="p">1</span></h4><p>Аргумент верен относительно предмета.</p></div></div>
-<div class="blk"><span class="num mv">2</span><div><h4><span class="a">3</span> ⇒ <span class="u">2</span></h4><p>Если аргумент верен, утверждение обязано быть верным.</p></div></div>
-<div class="blk"><span class="num mv">3</span><div><h4>не <span class="u">2</span> ⇒ не <span class="a">3</span></h4><p>Если утверждение НЕ верно, аргумент обязан быть НЕ верным.</p></div></div>
+<div class="blk"><span class="num mv">1</span><div><h4><span class="a">3</span> относительно <span class="p">1</span></h4><p>Аргумент верен относительно предмета.</p><p class="br">(Аргумент должен быть применим к предмету. Оппонент должен уже признавать, что аргумент применим к предмету.)</p></div></div>
+<div class="blk"><span class="num mv">2</span><div><h4><span class="a">3</span> ⇒ <span class="u">2</span></h4><p>Если аргумент верен, утверждение обязано быть верным.</p><p class="br">(Всё, что обладает качеством, представленным в качестве аргумента, обязательно обладает качеством, которое необходимо доказать.)</p></div></div>
+<div class="blk"><span class="num mv">3</span><div><h4>не <span class="u">2</span> ⇒ не <span class="a">3</span></h4><p>Если утверждение НЕ верно, аргумент обязан быть НЕ верным.</p><p class="br">(Всё, что НЕ обладает качеством, которое необходимо доказать, обязательно НЕ обладает качеством, представленным в качестве аргумента.)</p></div></div>
 <p class="note">Как проверять, на двух примерах: <a href="#svyazi">проверка</a>.</p>
 </div>
 <div class="panel">
@@ -69,17 +66,21 @@
 <section class="band" id="svyazi">
 <div class="wrap">
 <h2>Проверка тремя взаимосвязями</h2>
-<p class="lead">Прежде чем начать дебат, его проверяют тремя взаимосвязями.</p>
 <div class="chkhead" aria-hidden="true"><span>Проверка</span><span>Ручка</span><span>Звук (АСИ-13)</span></div>
 <div id="chk"></div>
-<div class="rule"><b>Главное:</b> чтобы дебат состоялся, все три взаимосвязи должны быть верными. Если они не верны, дебат не начинается. Нападающий должен составить правильный дебат, который проходит все три проверки.</div>
+<div class="rule"><p><b>Главное:</b> для того чтобы аргумент считался правильным, необходимо соблюдение всех трёх взаимосвязей.</p><p>Дебаты могут начинаться с неправильного аргумента. Задача защищающегося — определить, какая взаимосвязь нарушена, и дать соответствующий ответ.</p></div>
 </div>
 </section>
 
 <section class="band" id="karta" style="background:var(--card)">
 <div class="wrap">
 <h2>Карта дебата</h2>
-<p class="lead">Дебат начинается сверху, с утверждения, и идёт вниз. Каждый ответ открывает свою ветку. Пример меняется переключателем вверху страницы.</p>
+<p class="lead">Дебат начинается сверху, с утверждения, и идёт вниз. Каждый ответ открывает свою ветку. Пример меняется переключателем ниже.</p>
+<div class="switch light" role="group" aria-label="Пример">
+<span>Пример:</span>
+<button type="button" data-ex="pen" aria-pressed="true">Ручка</button>
+<button type="button" data-ex="snd" aria-pressed="false">Звук (АСИ-13)</button>
+</div>
 <div class="legend"><span><b style="background:var(--c1)"></b>Предмет</span><span><b style="background:var(--c2)"></b>Утверждение</span><span><b style="background:var(--c3)"></b>Аргумент</span></div>
 
 <div class="map">
@@ -100,24 +101,17 @@
 <div class="node start" style="background:var(--bg)"><div class="q" data-k="full" style="font-size:20px;margin:0"></div></div>
 <div class="down"></div>
 <div class="step">Шаг 4 · Проверка тремя взаимосвязями</div>
-<div class="node chknode"><ol class="checks" data-k="chkmap"></ol><div class="verdict" data-k="verdict"></div></div>
+<div class="node chknode"><ol class="checks" data-k="chkmap"></ol><div class="verdict" data-k="verdict"></div><p class="tnote">Если первая взаимосвязь не соблюдена и оппонент не принимает её, тогда он говорит — <b>Так ма друп!</b></p></div>
 </div>
 </div>
 
 <div class="step" style="margin-top:14px">Шаг 5 · Ответы на аргумент</div>
-<svg class="fork f3" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V34M50 14H16.7V34M50 14H83.3V34" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+<svg class="fork f3" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V14H25V34M50 14H75V34" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
 <div class="map3">
-<div class="col">
-<div class="bl">Ветка «Дё»</div>
-<p class="cond">согласны: все три проверки пройдены</p>
-<div class="node yes"><div class="t">Дё!</div><div class="wy">'DOD</div><div class="q">Это верно (я согласен)</div></div>
-<p class="wrong" data-k="deWrong"></p>
-</div>
-
 <div class="col">
 <div class="bl">Ветка «Так ма друп»</div>
 <p class="cond">не согласны, что <span class="a">3 (аргумент)</span> относительно <span class="p">1 (предмета)</span></p>
-<div class="node no"><div class="t">Так ма друп!</div><div class="wy">RTAGS MA GRUB</div><div class="m">аргумент не верен</div><div class="q" data-k="t1"></div></div>
+<div class="node no"><div class="t">Так ма друп!</div><div class="wy">RTAGS MA GRUB</div><div class="m">аргумент не верен по отношению к предмету</div><div class="q" data-k="t1"></div></div>
 <p class="wrong" data-k="wrong"></p>
 <div class="down lab"><span>Шаг 6 · THAL 'GYUR · тхел гюр</span></div>
 <div class="node pr"><div class="t sm">Прасанга</div><div class="m">О, то есть не <span class="a">3 (аргумент)</span> относительно <span class="p">1 (предмета)</span></div><div class="q" data-k="t2"></div></div>
@@ -129,7 +123,7 @@
 <div class="col">
 <div class="bl">Ветка «Кьяппа ма джунг»</div>
 <p class="cond">не согласны, что <span class="a">3 (аргумент)</span> ⇒ <span class="u">2 (утверждение)</span> или не <span class="u">2</span> ⇒ не <span class="a">3</span></p>
-<div class="node no"><div class="t">Кьяппа ма джунг!</div><div class="wy">KYAB PA MA BYUNG</div><div class="m">нет необходимости (или это не обязательно следует)</div><div class="q" data-k="k1"></div></div>
+<div class="node no"><div class="t">Кьяппа ма джунг!</div><div class="wy">KYAB PA MA BYUNG</div><div class="m">это не обязательно следует</div><div class="q" data-k="k1"></div></div>
 <p class="wrong" data-k="wrong"></p>
 <div class="down lab"><span>Шаг 6 · THAL 'GYUR · тхел гюр</span></div>
 <div class="node pr"><div class="t sm">Прасанга</div><div class="m">О, то есть <span class="a">3 (аргумент)</span> относительно <span class="p">1 (предмета)</span>. О, то есть бывает <span class="a">3 (аргумент)</span>, которое не <span class="u">2 (утверждение)</span></div><div class="q" data-k="k2"></div></div>
@@ -162,18 +156,18 @@
 <script>
 {
 const P=t=>`<span class="p">${t}</span>`,U=t=>`<span class="u">${t}</span>`,A=t=>`<span class="a">${t}</span>`;
-const OK='<span class="cb on" aria-hidden="true">✓</span><b class="ok">верно</b>',NO='<span class="cb off" aria-hidden="true"></span><b class="bad">не обязательно</b>';
+const OK='<span class="cb on" aria-hidden="true">✓</span><b class="ok">соблюдена</b>',NO='<span class="cb off" aria-hidden="true"></span><b class="bad">не соблюдена</b>';
 const CH={
 pen:[
-[`В ${P('ручке')} ${A('есть чернила')}.`,OK],
-[`Если в ${P('ручке')} ${A('есть чернила')}, то она обязательно ${U('пишет')}.`,NO],
-[`Если ${P('ручка')} ${U('НЕ пишет')}, то в ней обязательно ${A('НЕТ чернил')}.`,NO]],
+[`В рассматриваемой ${P('ручке')} ${A('есть чернила')}.`,OK],
+[`Всё, что ${A('содержит чернила')}, обязательно ${U('пишет')}.`,NO],
+[`Всё, что ${U('не пишет')}, обязательно ${A('не содержит чернил')}.`,NO]],
 snd:[
 [`${P('Звук')} ${A('является сделанной вещью')}.`,OK],
-[`Если ${P('звук')} ${A('является сделанной вещью')}, то он обязательно ${U('является изменяющейся вещью')}.`,OK],
-[`Если ${P('звук')} ${U('НЕ является изменяющейся вещью')}, то он ${A('НЕ является сделанной вещью')}.`,OK]]};
-const VERD={pen:'Проверки 2 и 3 не пройдены → <b>Кьяппа ма джунг!</b><br><small>Может быть и <b>Так ма друп!</b>: это зависит от того, какую ветку выберет оппонент.</small>',
-snd:'Все три проверки пройдены: дебат может начаться.'};
+[`Если что-либо ${A('является сделанной вещью')}, то оно обязательно ${U('является изменяющейся вещью')}.`,OK],
+[`Если что-либо ${U('не является изменяющейся вещью')}, то оно ${A('не может быть сделанной вещью')}.`,OK]]};
+const VERD={pen:'Вторая и третья взаимосвязи не соблюдены → <b>Кьяппа ма джунг!</b>',
+snd:'Все три взаимосвязи соблюдены. Аргумент правильный.'};
 const SUM={pen:'<span class="cb off" aria-hidden="true"></span>Проверки 2 и 3 не пройдены: такой дебат не начинается.',snd:'<span class="cb on" aria-hidden="true">✓</span>Все три проверки пройдены: дебат может начаться.'};
 const REL=['<b>1.</b> <span class="a">3</span> относительно <span class="p">1</span><br><small>Аргумент верен относительно предмета</small>',
 '<b>2.</b> <span class="a">3</span> ⇒ <span class="u">2</span><br><small>Если аргумент верен, утверждение обязано быть верным</small>',
@@ -189,7 +183,7 @@ t3:`В ${P('ручке')} ${U('есть чернила')}, потому что $
 k1:`Это правда, что в ${P('ручке')} ${A('есть чернила')}, но только потому что в ${P('ручке')} ${A('есть чернила')}, это не доказывает (это не обязательно следует), что она ${U('пишет')}`,
 k2:`О, значит в ${P('ручке')} ${A('есть чернила')}. О, то есть бывает ${A('что-то с чернилами')}, что ${U('не пишет')}`,
 k3:`${P('Что-то с чернилами')} ${U('пишет')}, потому что ${A('оставляет след на бумаге')}`,
-wrong:'',deWrong:'Для ручки «Дё» было бы ошибкой: проверки 2 и 3 не пройдены.'},
+wrong:'',deWrong:'Для ручки «Дё» было бы ошибкой: вторая и третья взаимосвязи не соблюдены.'},
 snd:{kind:'Дебат, который проходит проверку (АСИ-13)',s:'Звук',c:'является изменяющейся вещью',r:'он сделан',sn:'звук',cn:'изменяющаяся вещь',rn:'сделанная вещь',
 claim:`${P('Звук')} ${U('является изменяющейся вещью')}`,
 full:`${P('Звук')} ${U('является изменяющейся вещью')}, потому что ${A('он сделан')}`,
@@ -199,7 +193,7 @@ t3:`${P('Звук')} ${U('является сделанной вещью')}, п�
 k1:`Это правда, что ${P('звук')} ${A('является сделанной вещью')}, но только потому что ${P('звук')} ${A('является сделанной вещью')}, это не доказывает (это не обязательно следует), что он ${U('является изменяющейся вещью')}`,
 k2:`О, значит ${P('звук')} ${A('является сделанной вещью')}. О, то есть бывает ${A('что-то сделанное')}, что ${U('не является изменяющейся вещью')}`,
 k3:`${P('Сделанная вещь')} ${U('является изменяющейся вещью')}, потому что ${A('…')} (новый аргумент)`,
-wrong:'Для звука этот ответ был бы ошибкой: дебат проходит все три проверки. Ветка показана, чтобы было видно, как она строится.',deWrong:''}};
+wrong:'Для звука этот ответ был бы ошибкой: все три взаимосвязи соблюдены. Ветка показана, чтобы было видно, как она строится.',deWrong:''}};
 const show=id=>{const e={...EX[id],chkmap:chkList(id),verdict:VERD[id]};
 for(const el of document.querySelectorAll('[data-k]'))el.innerHTML=e[el.dataset.k];
 for(const b of document.querySelectorAll('[data-ex]'))b.setAttribute('aria-pressed',b.dataset.ex===id);
@@ -208,8 +202,8 @@ for(const b of document.querySelectorAll('[data-ex]'))b.addEventListener('click'
 show('pen');
 const cell=(tag,s,p,v)=>`<div class="ccell"><span class="ctag">${tag}</span><div class="cbody"><span class="cb ${p?'on':'off'}" aria-label="${p?'пройдена':'не пройдена'}">${p?'✓':''}</span><div>${s}${v?`<div class="vw ${p?'ok':'bad'}">${v}</div>`:''}</div></div></div>`;
 const T1='Ручка',T2='Звук (АСИ-13)';
-document.getElementById('chk').innerHTML=REL.map((r,i)=>`<div class="crow"><div class="crel">${r}</div>${cell(T1,CH.pen[i][0],CH.pen[i][1]===OK,CH.pen[i][1]===OK?'верно':'не обязательно')}${cell(T2,CH.snd[i][0],CH.snd[i][1]===OK,CH.snd[i][1]===OK?'верно':'не обязательно')}</div>`).join('')
-+`<div class="crow sum"><div class="crel"><b>Итог</b></div>${cell(T1,'Проверки 2 и 3 не пройдены: такой дебат не начинается.',false,'')}${cell(T2,'Все три проверки пройдены: дебат может начаться.',true,'')}</div>`;
+document.getElementById('chk').innerHTML=REL.map((r,i)=>`<div class="crow"><div class="crel">${r}</div>${cell(T1,CH.pen[i][0],CH.pen[i][1]===OK,CH.pen[i][1]===OK?'соблюдена':'не соблюдена')}${cell(T2,CH.snd[i][0],CH.snd[i][1]===OK,CH.snd[i][1]===OK?'соблюдена':'не соблюдена')}</div>`).join('')
++`<div class="crow sum"><div class="crel"><b>Результат проверки</b></div>${cell(T1,'Первая взаимосвязь — соблюдена, если оппонент признаёт наличие чернил в данной ручке.<br>Вторая и третья взаимосвязи — не соблюдены.<br><b>Аргумент неправильный для данного доказательства.</b>',false,'')}${cell(T2,'Все три взаимосвязи соблюдены.<br><b>Аргумент правильный.</b>',true,'')}</div>`;
 const row=(r,i)=>`<tr><td>${i+1}</td><td>${r[0]}</td><td>${r[1]}</td></tr>`;
 document.getElementById('t3').innerHTML=[
 ['Качество, которое вы пытаетесь доказать, полностью противоречит аргументу','Звук не является изменяющейся вещью, потому что он сделан.'],

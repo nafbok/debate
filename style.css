@@ -92,8 +92,8 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 @media(min-width:601px){.split-gap{display:none}}
 
 /* v2: check, three answers to argument */
-.map3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:22px}
-.fork.f3{width:100%}
+.map3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.fork.f3{width:50%}
 #karta .step{text-align:center}
 .t.sm{font-size:18px}
 .wrong{margin:8px 0 0;font-size:14px;color:var(--muted);text-align:center;font-style:italic}
@@ -105,7 +105,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 table.check td{width:auto;font-weight:400}
 table.check td small{color:var(--muted);font-size:14px}
 table.check tr.sum td{background:var(--card)}
-body[data-ex=snd] .map3 .col:nth-child(n+2) .node,body[data-ex=pen] .map3 .col:first-child .node{opacity:.55}
+body[data-ex=snd] .map3 .node{opacity:.55}
 @media(max-width:1000px){.comp{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.map3{grid-template-columns:minmax(0,1fr)}.map3 .bl{display:block}.fork.f3{display:none}}
 .part .l{max-width:11em}
@@ -132,3 +132,15 @@ body[data-ex=snd] .map3 .col:nth-child(n+2) .node,body[data-ex=pen] .map3 .col:f
 .ctag{display:block;font-size:13px;font-weight:800;color:var(--muted);margin-bottom:6px}
 .ccell{background:var(--bg);border-radius:12px;padding:12px 14px}
 }
+.reqcard{background:var(--bg);color:var(--ink);border-radius:22px;padding:clamp(20px,3vw,32px);box-shadow:0 18px 40px rgba(0,0,0,.25);max-width:900px}
+.reqcard h3{font-size:clamp(20px,2.4vw,26px);margin-bottom:8px}
+.reqcard p{margin:0 0 8px;color:var(--muted)}
+.reqcard ol{margin:0;padding-left:24px;display:grid;gap:8px;font-size:17px}
+.reqcard li::marker{font-weight:800;color:var(--maroon)}
+.blk p.br{font-size:14px;margin-top:6px}
+.rule p{margin:0}.rule p+p{margin-top:8px}
+.switch.light span{color:var(--ink)}
+.switch.light button{border-color:var(--line);color:var(--ink);background:var(--bg)}
+.switch.light button[aria-pressed=true]{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.switch.light button:focus-visible{outline-color:var(--maroon)}
+.tnote{margin:10px 0 0;font-size:14px;color:var(--muted)}
