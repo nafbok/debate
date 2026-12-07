@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@600;800&display=swap">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -85,7 +85,7 @@
 
 <div class="map">
 <div class="full"><div class="step">Шаг 1 · Утверждение</div>
-<div class="node start" style="background:var(--bg)"><div class="m">Предмет – Утверждение</div><div class="q" data-k="claim" style="font-size:22px"></div></div></div>
+<div class="node start" style="background:var(--bg)"><div class="q" data-k="claim" style="font-size:22px"></div></div></div>
 
 <div class="full step" style="margin-top:14px">Шаг 2 · Ответы на утверждение</div>
 <svg class="fork" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V14H25V34M50 14H75V34" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
@@ -101,7 +101,7 @@
 <div class="node start" style="background:var(--bg)"><div class="q" data-k="full" style="font-size:20px;margin:0"></div></div>
 <div class="down"></div>
 <div class="step">Шаг 4 · Проверка тремя взаимосвязями</div>
-<div class="node chknode"><ol class="checks" data-k="chkmap"></ol><div class="verdict" data-k="verdict"></div><p class="tnote">Если оппонет не признает, что аргумент применим к предмету, то — <b>Так ма друп!</b></p></div>
+<div class="node chknode"><ol class="checks" data-k="chkmap"></ol><div class="verdict" data-k="verdict"></div></div>
 </div>
 </div>
 
@@ -112,7 +112,6 @@
 <div class="bl">Ветка «Так ма друп»</div>
 <p class="cond">не согласны, что <span class="a">3 (аргумент)</span> относительно <span class="p">1 (предмета)</span></p>
 <div class="node no"><div class="t">Так ма друп!</div><div class="wy">RTAGS MA GRUB</div><div class="m">аргумент не верен по отношению к предмету</div><div class="q" data-k="t1"></div></div>
-<p class="wrong" data-k="wrong"></p>
 <div class="down lab"><span>Шаг 6 · THAL 'GYUR · тхел гюр</span></div>
 <div class="node pr"><div class="t sm">Прасанга</div><div class="m">О, то есть не <span class="a">3 (аргумент)</span> относительно <span class="p">1 (предмета)</span></div><div class="q" data-k="t2"></div></div>
 <div class="down lab"><span>Шаг 7 · Поток</span></div>
@@ -124,7 +123,6 @@
 <div class="bl">Ветка «Кьяппа ма джунг»</div>
 <p class="cond">не согласны, что <span class="a">3 (аргумент)</span> ⇒ <span class="u">2 (утверждение)</span> или не <span class="u">2</span> ⇒ не <span class="a">3</span></p>
 <div class="node no"><div class="t">Кьяппа ма джунг!</div><div class="wy">KYAB PA MA BYUNG</div><div class="m">это не обязательно следует</div><div class="q" data-k="k1"></div></div>
-<p class="wrong" data-k="wrong"></p>
 <div class="down lab"><span>Шаг 6 · THAL 'GYUR · тхел гюр</span></div>
 <div class="node pr"><div class="t sm">Прасанга</div><div class="m">О, то есть <span class="a">3 (аргумент)</span> относительно <span class="p">1 (предмета)</span>. О, то есть бывает <span class="a">3 (аргумент)</span>, которое не <span class="u">2 (утверждение)</span></div><div class="q" data-k="k2"></div></div>
 <div class="down lab"><span>Шаг 7 · Поток</span></div>
@@ -193,7 +191,7 @@ t3:`${P('Звук')} ${U('является сделанной вещью')}, п�
 k1:`Это правда, что ${P('звук')} ${A('является сделанной вещью')}, но только потому что ${P('звук')} ${A('является сделанной вещью')}, это не доказывает (это не обязательно следует), что он ${U('является изменяющейся вещью')}`,
 k2:`О, значит ${P('звук')} ${A('является сделанной вещью')}. О, то есть бывает ${A('что-то сделанное')}, что ${U('не является изменяющейся вещью')}`,
 k3:`${P('Сделанная вещь')} ${U('является изменяющейся вещью')}, потому что ${A('…')} (новый аргумент)`,
-wrong:'Для звука этот ответ был бы ошибкой: все три взаимосвязи соблюдены. Ветка показана, чтобы было видно, как она строится.',deWrong:''}};
+wrong:'',deWrong:''}};
 const show=id=>{const e={...EX[id],chkmap:chkList(id),verdict:VERD[id]};
 for(const el of document.querySelectorAll('[data-k]'))el.innerHTML=e[el.dataset.k];
 for(const b of document.querySelectorAll('[data-ex]'))b.setAttribute('aria-pressed',b.dataset.ex===id);

@@ -105,7 +105,6 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 table.check td{width:auto;font-weight:400}
 table.check td small{color:var(--muted);font-size:14px}
 table.check tr.sum td{background:var(--card)}
-body[data-ex=snd] .map3 .node{opacity:.55}
 @media(max-width:1000px){.comp{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.map3{grid-template-columns:minmax(0,1fr)}.map3 .bl{display:block}.fork.f3{display:none}}
 .part .l{max-width:11em}
